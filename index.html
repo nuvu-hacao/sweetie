@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sweetie</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sweetie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#edf4dc">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<nav id="nav" aria-label="Các phần">
+  <a href="#nha"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>Nhà</a>
+  <a href="#kyniem"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M5 16l4-4 3 3 3-3 4 4"/></svg>Kỷ niệm</a>
+  <a href="#thu"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M4 8l8 6 8-6"/></svg>Thư</a>
+  <a href="#muonlam"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg>Muốn làm</a>
+  <a href="#bando"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Bản đồ</a>
+</nav>
+<div class="tren" id="tren"></div>
+<p id="status" role="status" hidden></p>
+
+<main>
+<section id="v-nha">
+  <div class="hero">
+    <canvas class="scene" id="scene" role="img" aria-label="Chú thỏ trắng và chú cáo đeo kính bên nhau"></canvas>
+    <div class="count"><p id="names">Sweetie</p><strong id="days">…</strong><p id="since">Đang mở cửa nhà</p><button id="setup" class="btn" data-act="meta" hidden>Điền ngày bắt đầu yêu</button></div>
+    <div class="under"><p id="where"></p><button class="btn soft" data-act="scene">Đổi cảnh</button><button class="btn soft" data-act="wish" id="wish">Muốn đi</button><button id="editmeta" class="btn soft" data-act="meta" hidden>Sửa</button><button class="down" data-act="down"><span>Kéo xuống</span><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  </div>
+  <div class="wrap home" id="below">
+    <div><header><h2>Sắp tới</h2><button class="btn soft" data-act="event">Thêm ngày</button></header><ul id="events" class="events"></ul></div>
+    <div><header><h2>Nhớ lại</h2><button class="btn soft" data-act="shuffle" id="shuffle" hidden>Ngày khác</button></header><div id="recall"></div></div>
+  </div>
+</section>
+
+<section id="v-kyniem" class="wrap" hidden>
+  <header><h1>Kỷ niệm</h1><div class="acts"><button class="btn soft" data-act="import">Nhập nhiều ảnh</button><button class="btn" data-act="memory">Thêm kỷ niệm</button></div></header>
+  <input id="q" type="search" placeholder="Tìm theo tên, nơi chốn, lời nhắn" aria-label="Tìm kỷ niệm" hidden>
+  <div id="timeline"></div>
+</section>
+
+<section id="v-thu" class="wrap" hidden>
+  <header><h1>Thư hẹn ngày mở</h1><button class="btn" data-act="letter">Viết thư</button></header>
+  <div id="letters"></div>
+</section>
+
+<section id="v-muonlam" class="wrap" hidden>
+  <header><h1>Muốn làm cùng nhau</h1><b id="bcount"></b></header>
+  <div class="bar" id="bbar" hidden><i></i></div>
+  <form id="badd"><input id="btitle" maxlength="140" placeholder="Ví dụ: ngắm bình minh trên biển" aria-label="Điều muốn làm" required><button class="btn">Thêm</button></form>
+  <div id="ideas"></div>
+  <ul id="bucket" class="bucket"></ul>
+</section>
+
+<section id="v-bando" class="wrap" hidden>
+  <header><h1>Nơi mình đã đi</h1><div class="seg" role="group" aria-label="Chọn bản đồ"><button data-act="map" data-m="vn" aria-pressed="true">Việt Nam</button><button data-act="map" data-m="w" aria-pressed="false">Thế giới</button></div></header>
+  <div class="mapbox"><p id="mapcount"></p><svg id="map" role="group" aria-label="Bản đồ, chạm vào một nơi để đánh dấu"></svg><div class="zoom" role="group" aria-label="Phóng to, thu nhỏ bản đồ"><button data-act="zoom" data-d="1" id="zin" aria-label="Phóng to"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-act="zoom" data-d="-1" id="zout" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div></div>
+  <div class="mapside"><label>Khó chạm trúng? Chọn từ danh sách<select id="pick"></select></label><p class="hint" id="mapnote"></p></div>
+  <ul id="places" class="places"></ul>
+</section>
+</main>
+
+<dialog id="d-meta"><form><h2>Hai đứa mình</h2>
+  <label>Tên người thứ nhất<input id="m-a" maxlength="40" required></label>
+  <label>Tên người thứ hai<input id="m-b" maxlength="40" required></label>
+  <label>Ngày bắt đầu yêu<input id="m-start" type="date" required></label>
+  <p class="err"></p><footer><button type="button" class="btn soft" data-act="thoat" id="thoat">Thoát khỏi máy này</button><button type="button" class="btn soft" data-act="close">Đóng</button><button class="btn">Lưu</button></footer></form></dialog>
+
+<dialog id="d-vao"><form><h2>Nhập mã của hai đứa</h2>
+  <p class="hint">Mỗi máy chỉ cần nhập một lần.</p>
+  <p class="hint" id="v-ios" hidden><b>Đưa app ra màn hình chính trước đã:</b> bấm nút Chia sẻ của Safari (có thể nằm trong dấu ba chấm), chọn Thêm vào MH chính, rồi mở app ngoài đó và nhập mã.</p>
+  <label>Mã<input id="v-ma" maxlength="80" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+  <p class="err" role="alert"></p><footer><button class="btn">Vào nhà</button></footer></form></dialog>
+
+<dialog id="d-event"><form><h2>Ngày đặc biệt</h2>
+  <label>Tên ngày<input id="e-title" maxlength="80" placeholder="Sinh nhật, ngày cưới, chuyến đi" required></label>
+  <label>Ngày<input id="e-date" type="date" required></label>
+  <label class="check"><input id="e-yearly" type="checkbox" checked>Lặp lại mỗi năm</label>
+  <p class="err"></p><footer><button type="button" class="btn danger" data-act="del" hidden>Xoá</button><button type="button" class="btn soft" data-act="close">Đóng</button><button class="btn">Lưu</button></footer></form></dialog>
+
+<dialog id="d-memory"><form><h2 id="k-head">Kỷ niệm mới</h2>
+  <div id="k-photos" class="thumbs"></div>
+  <label class="file">Chọn ảnh<input id="k-files" type="file" accept="image/*" multiple></label>
+  <label>Tên kỷ niệm<input id="k-title" maxlength="120" placeholder="Lần đầu đi Đà Lạt" required></label>
+  <div class="two"><label>Ngày<input id="k-date" type="date" required></label><label>Tỉnh hoặc nước<select id="k-region"></select></label></div>
+  <label>Tên chỗ cụ thể<input id="k-place" maxlength="120" placeholder="Quán cà phê, bãi biển, nhà ai đó"></label>
+  <label id="k-capbox" hidden>Caption cũ<textarea id="k-cap" rows="2" maxlength="4000"></textarea></label>
+  <label><span id="k-la">Lời của người thứ nhất</span><textarea id="k-a" rows="2" maxlength="4000"></textarea></label>
+  <label><span id="k-lb">Lời của người thứ hai</span><textarea id="k-b" rows="2" maxlength="4000"></textarea></label>
+  <p class="err"></p><footer><button type="button" class="btn soft" data-act="close">Đóng</button><button class="btn">Lưu</button></footer></form></dialog>
+
+<dialog id="d-view" class="wide"><div id="view"></div></dialog>
+
+<dialog id="d-letter"><form><h2>Viết thư</h2>
+  <label>Người viết<select id="l-from"></select></label>
+  <label>Ghi ngoài phong bì<input id="l-title" maxlength="80" placeholder="Mở khi mình tròn một năm" required></label>
+  <label>Nội dung<textarea id="l-body" rows="8" maxlength="20000" required></textarea></label>
+  <label>Ngày được mở<input id="l-open" type="date" required></label>
+  <div class="chips" id="l-quick"></div>
+  <p class="hint">Dán thư rồi thì cả người viết cũng không đọc lại hay sửa được trong app cho tới ngày mở.</p>
+  <p class="err"></p><footer><button type="button" class="btn soft" data-act="close">Đóng</button><button class="btn">Dán thư</button></footer></form></dialog>
+
+<dialog id="d-read"><article id="read"></article></dialog>
+<dialog id="d-place"><div id="place"></div></dialog>
+
+<dialog id="d-import" class="wide"><form><h2>Nhập nhiều ảnh</h2>
+  <div class="two" id="i-pick"><div class="src"><h3>Từ điện thoại</h3><p>Chọn một loạt ảnh. App đọc ngày chụp, gom ảnh cùng ngày thành một kỷ niệm, và đoán tỉnh nếu ảnh có vị trí.</p><label class="file">Chọn ảnh<input id="i-files" type="file" accept="image/*" multiple></label></div>
+  <div class="src"><h3>Từ Instagram</h3><p>Trên Instagram: Cài đặt, Trung tâm tài khoản, Thông tin và quyền của bạn, Xuất thông tin. Chỉ chọn Bài viết, định dạng JSON, mọi thời gian. Khi có file zip thì chọn ở đây.</p><label class="file">Chọn file zip<input id="i-zip" type="file" accept=".zip,application/zip" multiple></label></div></div>
+  <p id="i-msg" class="hint" role="status"></p><div id="i-list"></div>
+  <p class="err"></p><footer><button type="button" class="btn soft" data-act="close">Đóng</button><button class="btn" id="i-save" hidden>Lưu</button></footer></form></dialog>
+
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="kho.js"></script>
+<script src="map.js"></script>
+<script src="canh.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
