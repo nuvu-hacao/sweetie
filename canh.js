@@ -306,7 +306,7 @@ window.Canh=cv=>{
     if(LY.snow)fall();
   }
   const T0=performance.now(),now=()=>still.matches?1.2:(performance.now()-T0)/1000+1.2;
-  function loop(ts){raf=0;if(ts-lastT>31){lastT=ts;draw(now())}if(seen&&!document.hidden&&!still.matches)raf=requestAnimationFrame(loop)}
+  function loop(ts){raf=0;if(ts-lastT>40){lastT=ts;draw(now())}if(seen&&!document.hidden&&!still.matches)raf=requestAnimationFrame(loop)}
   const go=()=>{raf||=requestAnimationFrame(loop)};
   new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;if(seen)go()}).observe(cv);
   new ResizeObserver(()=>{if(cv.clientWidth!==w||cv.clientHeight!==h){build();draw(now());go()}}).observe(cv);
